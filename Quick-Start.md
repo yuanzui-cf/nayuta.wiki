@@ -1,6 +1,6 @@
 [Home](Home) · Next: [Configuration](Configuration)
 
-This walkthrough creates a private repository named `test-nayuta` from the template, opens it in a new Zed window, and previews it in Chrome. Replace `YOUR_USERNAME` with your own GitHub username throughout.
+This walkthrough creates your own repository from the template, opens it in a new Zed window, and previews it in Chrome. The demonstration uses the name `test-nayuta` and Private visibility; neither is required. Replace `YOUR_USERNAME` and `test-nayuta` with your own account and repository name throughout.
 
 ## 1. Install the tools
 
@@ -21,15 +21,17 @@ The creation form should list **yuanzui-cf/nayuta** as the repository template. 
 
 ![Create a repository from the Nayuta template](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/02-template-form.png)
 
-Choose your personal account as **Owner**, enter **test-nayuta** as the repository name, and choose **Private** under visibility. A template creates a separate repository with its own history.
+Choose your account as **Owner**, enter a repository name (for example, **test-nayuta**), and choose **Public** or **Private** according to your needs. Public makes your source readable by everyone; Private limits source access to people you authorize. Both work for this local tutorial. A template creates a separate repository with its own history.
 
-![Set the owner, repository name, and private visibility](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/03-private-repository-settings.png)
+The screenshot below selects **Private** only for this demonstration.
+
+![Demonstration repository settings with Private selected](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/03-private-repository-settings.png)
 
 Leave the optional Copilot prompt empty and click **Create repository**.
 
-Confirm that the resulting repository is marked **Private** and contains the Nayuta project files.
+Confirm that the new repository has the name and visibility you selected and contains the Nayuta project files.
 
-![The newly created private repository](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/05-private-repository-created.png)
+![The demonstration repository after creation](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/05-private-repository-created.png)
 
 The account shown in these screenshots is the walkthrough account. Choose your own account when following along. A private source repository does not automatically make a deployed website private.
 
@@ -39,7 +41,7 @@ In your repository, open **Code** and copy its clone URL. Clone your new reposit
 
 ![Copy the new repository's SSH clone URL](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/05b-clone-url.png)
 
-Open a new Ghostty window and navigate to the folder where you keep projects. Private repositories require GitHub authentication. With an existing SSH setup, run:
+Open a new Ghostty window (or your preferred terminal) and navigate to the folder where you keep projects. With an existing SSH setup, run:
 
 ```sh
 git clone git@github.com:YOUR_USERNAME/test-nayuta.git
@@ -55,7 +57,7 @@ cd test-nayuta
 bun install
 ```
 
-An HTTPS clone also works with a configured credential manager. GitHub account passwords cannot be used as Git passwords.
+You can also clone over HTTPS using the URL from **Code**. Public repositories can be cloned over HTTPS without signing in; private repositories require authentication through SSH, a credential manager, or GitHub CLI. GitHub account passwords cannot be used as Git passwords.
 
 ## 4. Open the project and start previewing
 
@@ -77,14 +79,14 @@ Try editing `src/content/index.mdx` and saving it. The development server update
 
 ## Where things live
 
-| Path                      | What you edit                                    |
-| ------------------------- | ------------------------------------------------ |
-| `src/config.ts`           | Site name, profile, URL, palette, and navigation |
-| `src/content/index.mdx`   | Homepage content                                 |
-| `src/content/posts/`      | Markdown and MDX articles                        |
-| `src/content/pages/`      | About, friends, and other standalone pages       |
-| `src/content/_left.astro` | Default left sidebar widgets                     |
-| `public/`                 | Images and downloads with stable public URLs     |
+| Path                      | What you edit                                                      |
+| ------------------------- | ------------------------------------------------------------------ |
+| `src/config.ts`           | Site name, profile, URL, palette, and navigation                   |
+| `src/content/index.mdx`   | Homepage content                                                   |
+| `src/content/posts/`      | Article folders with an `index.md` or `index.mdx` and local assets |
+| `src/content/pages/`      | About, friends, and other standalone pages                         |
+| `src/content/_left.astro` | Default left sidebar widgets                                       |
+| `public/`                 | Images and downloads with stable public URLs                       |
 
 Visit `/posts`, `/friend`, `/demo`, and `/posts/typography-test` to explore the bundled examples.
 

@@ -6,13 +6,13 @@ Nayuta is a responsive, reading-first Astro theme for personal homepages, blogs,
 
 ## Start here
 
-Follow the illustrated walkthrough from **Use this template** to a private `test-nayuta` repository, local editing in Zed, Chrome previews, and production build. The deployment chapter then explains how to publish your own site. All commands use Bun; a separate Node.js installation is not required.
+Follow the illustrated walkthrough from **Use this template** to your own repository, local editing in Zed, Chrome previews, and a production build. Learn the recommended folder-based post format, then publish with GitHub Pages, Vercel, or Cloudflare Pages. The screenshots use a private repository named `test-nayuta` for demonstration; choose Public or Private for your own project. All commands use Bun; a separate Node.js installation is not required.
 
 1. [Quick Start](Quick-Start) — install the project and preview your site.
 2. [Configuration](Configuration) — set your name, avatar, navigation, and colors.
-3. [Writing Posts](Writing-Posts) — publish articles with images, tags, and drafts.
+3. [Writing Posts](Writing-Posts) — organize each article and its images in a folder, with tags and drafts.
 4. [Pages and Sidebars](Pages-and-Sidebars) — customize your homepage, pages, friends, and widgets.
-5. [Deployment](Deployment) — build and publish with GitHub Pages or another static host.
+5. [Deployment](Deployment) — publish with GitHub Pages, Vercel, Cloudflare Pages, or another static host.
 6. [FAQ](FAQ) — troubleshoot common problems and update the theme.
 
 ## Everyday workflow

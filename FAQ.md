@@ -1,8 +1,8 @@
 [← Deployment](Deployment) · [Home](Home)
 
-## Why does cloning my private repository fail?
+## Why does cloning fail?
 
-A private repository needs authentication. Confirm you are cloning your own newly created repository, and use a configured SSH key, credential manager, or authenticated GitHub CLI. GitHub account passwords are not accepted as Git passwords. Never paste a token into screenshots or the clone URL.
+If you chose Private, cloning needs authentication; choosing Private is optional. Confirm you are cloning your own newly created repository, and use a configured SSH key, credential manager, or authenticated GitHub CLI. GitHub account passwords are not accepted as Git passwords. Never paste a token into screenshots or the clone URL.
 
 ## Why is `bun` not found?
 
@@ -20,7 +20,7 @@ Check for `draft: true`. Development includes drafts, while production excludes 
 
 ## Why is a page missing or a route duplicated?
 
-Posts must be `.md` or `.mdx` under `src/content/posts/`. Standalone pages go under `src/content/pages/` and also support `.astro`. Both need a title; posts additionally need a date string.
+We recommend `src/content/posts/2026-09-21-this-is-a-post/index.md` (or `index.mdx`) with article images in its `assets/` folder. See [Writing Posts](Writing-Posts) for the complete example. Posts must be `.md` or `.mdx` under `src/content/posts/`. Standalone pages go under `src/content/pages/` and also support `.astro`. Both need a title; posts additionally need a date string.
 
 `assets/` directories and underscore-prefixed files or directories do not become routes. Other ordinary files directly under `src/content/` do not become pages.
 
