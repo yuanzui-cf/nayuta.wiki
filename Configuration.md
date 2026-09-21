@@ -1,5 +1,3 @@
-# Configuration
-
 [← Quick Start](Quick-Start) · [Home](Home) · [Writing Posts →](Writing-Posts)
 
 Open `src/config.ts` in Zed. Replace the bundled profile with your own details. This is the configuration used in the walkthrough:

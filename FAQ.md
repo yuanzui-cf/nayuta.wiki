@@ -1,5 +1,3 @@
-# FAQ
-
 [← Deployment](Deployment) · [Home](Home)
 
 ## Why does cloning my private repository fail?

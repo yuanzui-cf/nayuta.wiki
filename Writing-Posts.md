@@ -1,5 +1,3 @@
-# Writing Posts
-
 [← Configuration](Configuration) · [Home](Home) · [Pages and Sidebars →](Pages-and-Sidebars)
 
 Articles live in `src/content/posts/`. Use `.md` for ordinary Markdown, or `.mdx` when you want to import components.

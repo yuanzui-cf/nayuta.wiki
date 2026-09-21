@@ -1,5 +1,3 @@
-# Pages and Sidebars
-
 [← Writing Posts](Writing-Posts) · [Home](Home) · [Deployment →](Deployment)
 
 Standalone pages are separate from blog posts and do not automatically appear in the post archive.

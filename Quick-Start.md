@@ -1,5 +1,3 @@
-# Quick Start
-
 [Home](Home) · Next: [Configuration](Configuration)
 
 This walkthrough creates a private repository named `test-nayuta` from the template, opens it in a new Zed window, and previews it in Chrome. Replace `YOUR_USERNAME` with your own GitHub username throughout.

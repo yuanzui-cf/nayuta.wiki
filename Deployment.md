@@ -1,5 +1,3 @@
-# Deployment
-
 [← Pages and Sidebars](Pages-and-Sidebars) · [Home](Home) · [FAQ →](FAQ)
 
 Nayuta builds a static website. Publish the contents of `dist/`; the development server does not need to run on your host.
