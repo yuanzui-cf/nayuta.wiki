@@ -1,4 +1,4 @@
-**Nayuta User Guide**
+**Nayuta 0.2.0 User Guide**
 
 - [Home](Home)
 - [1. Quick Start](Quick-Start)
@@ -10,6 +10,8 @@
 
 **Resources**
 
+- [0.2.0 release notes](https://github.com/yuanzui-cf/nayuta/releases/tag/v0.2.0)
+- [Upgrade from 0.1.0](FAQ#upgrading-from-010-to-020)
 - [Repository](https://github.com/yuanzui-cf/nayuta)
-- [Development guide](https://github.com/yuanzui-cf/nayuta/blob/main/docs/develop/index.md)
+- [0.2.0 development guide](https://github.com/yuanzui-cf/nayuta/blob/v0.2.0/docs/develop/index.md)
 - [Report an issue](https://github.com/yuanzui-cf/nayuta/issues)

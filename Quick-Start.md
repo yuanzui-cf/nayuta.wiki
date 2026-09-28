@@ -2,6 +2,8 @@
 
 This walkthrough creates your own repository from the template, opens it in a new Zed window, and previews it in Chrome. The demonstration uses the name `test-nayuta` and Private visibility; neither is required. Replace `YOUR_USERNAME` and `test-nayuta` with your own account and repository name throughout.
 
+This guide targets [Nayuta 0.2.0](https://github.com/yuanzui-cf/nayuta/releases/tag/v0.2.0). **Use this template** copies the current default branch, so future template copies may be newer. For the exact release source, use the [`v0.2.0` tag](https://github.com/yuanzui-cf/nayuta/tree/v0.2.0). If you already have a site, follow the [0.1.0 → 0.2.0 upgrade notes](FAQ#upgrading-from-010-to-020).
+
 ## 1. Install the tools
 
 Install [Git](https://git-scm.com/downloads) and a current stable [Bun 1.x](https://bun.sh/docs/installation). Bun installs dependencies and runs Astro; no separate Node.js installation is required. Use your preferred editor and terminal; this walkthrough uses Zed for editing.
@@ -79,16 +81,16 @@ Try editing `src/content/index.mdx` and saving it. The development server update
 
 ## Where things live
 
-| Path                      | What you edit                                                      |
-| ------------------------- | ------------------------------------------------------------------ |
-| `src/config.ts`           | Site name, profile, URL, palette, and navigation                   |
-| `src/content/index.mdx`   | Homepage content                                                   |
-| `src/content/posts/`      | Article folders with an `index.md` or `index.mdx` and local assets |
-| `src/content/pages/`      | About, friends, and other standalone pages                         |
-| `src/content/_left.astro` | Default left sidebar widgets                                       |
-| `public/`                 | Images and downloads with stable public URLs                       |
+| Path                      | What you edit                                                          |
+| ------------------------- | ---------------------------------------------------------------------- |
+| `src/config.ts`           | Site name, profile, URL, palette, navigation, and default post license |
+| `src/content/index.mdx`   | Homepage content                                                       |
+| `src/content/posts/`      | Article folders with an `index.md` or `index.mdx` and local assets     |
+| `src/content/pages/`      | About, friends, and other standalone pages                             |
+| `src/content/_left.astro` | Default left sidebar widgets                                           |
+| `public/`                 | Images and downloads with stable public URLs                           |
 
-Visit `/posts`, `/friend`, `/demo`, and `/posts/typography-test` to explore the bundled examples.
+Visit `/posts`, `/friend`, `/demo`, and `/posts/typography-test` to explore the bundled examples. Open `/demo/images` to try the 0.2.0 image viewer, captions, fixed crops, and loading/error states.
 
 ## Useful commands
 

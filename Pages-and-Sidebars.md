@@ -150,4 +150,36 @@ export const page = {
 
 This becomes `/projects`. Supply body content only; the theme provides the document, title, and frame. Astro-authored pages do not have automatic Markdown heading extraction. Blog articles remain Markdown or MDX.
 
+### Images on pages and in sidebars
+
+In 0.2.0, Markdown images on the homepage and standalone pages get the same loading feedback and lightbox as article images. For MDX or Astro, use the shared `Image` component when you need explicit options. To add a project image to the Astro example above, replace its contents with:
+
+```astro
+---
+import Image from '@layouts/components/Image.astro';
+
+export const page = {
+  title: 'My Projects',
+  description: 'Things I am building.',
+};
+---
+
+<p>Here are a few projects I am working on.</p>
+
+<figure>
+  <Image
+    src="/assets/images/banner.png"
+    alt="Nayuta theme banner"
+    loading="eager"
+  />
+  <figcaption>A preview of my notebook.</figcaption>
+</figure>
+```
+
+The banner already exists in the template. Replace it with your own asset when ready. Add `lightbox={false}` to keep the image on the page without opening the viewer. Each reading region has its own image group; linked images keep their destination. See [Writing Posts](Writing-Posts#use-the-image-component-in-mdx-or-astro) for fixed crops, larger originals, and handwritten-image opt-outs.
+
+Inside custom sidebar components, use the shared `Image` component explicitly for loading behavior; automatic enhancement of handwritten images is limited to the reading region. For a sidebar portrait, use `lightbox={false}` and import `Image` inside that sidebar's own Astro script block.
+
+Copyright cards are specific to blog posts. Adding `copyright` to a standalone page or homepage does not create a card there, and these settings do not change the site footer.
+
 Continue with [Deployment →](Deployment).

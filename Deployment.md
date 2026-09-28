@@ -20,11 +20,15 @@ bun run build
 bun run preview
 ```
 
-Open the preview address printed in your terminal. Check the homepage, article, About page, friend links, and images. After changing files, build again before using preview: it serves the last generated `dist/`.
+Open the preview address printed in your terminal. Check the homepage, article, About page, friend links, and images. In 0.2.0, also inspect the article's copyright card and open a body image in the lightbox. Check its caption, previous/next controls, zoom, **Original**, and closing with `Escape`. After changing files, build again before using preview: it serves the last generated `dist/`.
 
-![The walkthrough article in the production preview](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/20-bundled-production-preview.png)
+![The walkthrough article in the Nayuta 0.2.0 production preview](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/23-article-preview-v020.png)
 
 Production builds omit drafts. Check `/rss.xml` and `/sitemap-index.xml` to confirm that generated links use your final domain.
+
+Copyright-card permalinks also use `site_url`, including in local and branch previews. Keep it set to the stable production domain. An enabled card without a license fails the build; configure a [site default or post override](Configuration#post-copyright-defaults) before deploying.
+
+The lightbox is included in the static output and needs no separate service. Keep all generated `_astro/` files when uploading `dist/`, including the viewer's JavaScript loaded when an image is first opened. A successful build cannot guarantee a remote image remains available to readers: check remote images and custom `originalSrc` URLs in the deployed site as well.
 
 ## 2. Save your work to your own repository
 
@@ -135,7 +139,7 @@ Vercel can deploy Nayuta directly from your GitHub repository. A public or priva
    | Build command    | `bun run --bun build`           |
    | Output directory | `dist`                          |
 
-   Keep `bun.lock` committed so Vercel recognizes Bun. Check the build log for the Bun version used; this walkthrough was tested with Bun 1.4.0. See [Vercel's package manager documentation](https://vercel.com/docs/package-managers) if your build environment needs a version adjustment.
+   Keep `bun.lock` committed so Vercel recognizes Bun. Check the build log for the Bun version used; the 0.2.0 local walkthrough was checked with Bun 1.4.2. See [Vercel's package manager documentation](https://vercel.com/docs/package-managers) if your build environment needs a version adjustment.
 
 4. Deploy and wait for the build to finish. Vercel gives the project a `vercel.app` address. Open it and check an article directly, including its images.
 5. Set `site_url` in `src/config.ts` to the project's stable production address, such as `https://YOUR_PROJECT.vercel.app`, or your custom domain. Commit and push this change to rebuild canonical URLs, RSS, and the sitemap with the final address.
@@ -154,12 +158,12 @@ Cloudflare **Pages** can build Nayuta from GitHub and serve its static output at
 2. Choose the production branch, usually `main`, and select the **Astro** framework preset. Keep the root directory at the repository root.
 3. Use these build settings. The combined command explicitly installs from the committed lockfile before building:
 
-   | Setting                | Value                                                            |
-   | ---------------------- | ---------------------------------------------------------------- |
-   | Build command          | `bun install --frozen-lockfile && bun run --bun build`           |
-   | Build output directory | `dist`                                                           |
-   | Environment variable   | `BUN_VERSION` = `1.4.0` (the version tested in this walkthrough) |
-   | Environment variable   | `SKIP_DEPENDENCY_INSTALL` = `1`                                  |
+   | Setting                | Value                                                                      |
+   | ---------------------- | -------------------------------------------------------------------------- |
+   | Build command          | `bun install --frozen-lockfile && bun run --bun build`                     |
+   | Build output directory | `dist`                                                                     |
+   | Environment variable   | `BUN_VERSION` = `1.4.2` (the version used for the local 0.2.0 walkthrough) |
+   | Environment variable   | `SKIP_DEPENDENCY_INSTALL` = `1`                                            |
 
    `SKIP_DEPENDENCY_INSTALL` disables Cloudflare's automatic install step because the build command already handles it. Set the same variables for preview deployments if you enable them. When you upgrade Bun locally, update the build version as well.
 
@@ -185,6 +189,8 @@ For a custom domain, configure DNS and HTTPS using the host's instructions, then
 - Replace the example profile, avatar, social links, friend links, and site URL.
 - Remove unwanted demo posts and pages, including homepage links to removed demos.
 - Confirm draft states, image paths, and links.
+- Choose the default post license deliberately; check individual overrides and the card's author and permalink.
+- Open the image viewer and verify captions, navigation, closing, and original-image URLs.
 - Preview at desktop and phone widths.
 - Check RSS and sitemap URLs.
 - Confirm the most recent deployment succeeded.

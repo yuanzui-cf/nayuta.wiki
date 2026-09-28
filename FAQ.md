@@ -36,7 +36,37 @@ For example, `pages/about.md` and `pages/about/index.mdx` both produce `/about`.
 
 Check capitalization, extensions, and whether the file was committed. Do not include `/public` in URLs. Content assets are not automatically copied to matching public URLs; use `public/` for stable downloads.
 
+In 0.2.0, a red crossed-circle symbol means the browser could not load or decode the image. Open its URL directly and check the response. The placeholder retains space so the surrounding content stays usable. The bundled `/demo/images` page includes an intentionally invalid image to demonstrate this state.
+
+Remote dimensions are detected on a best-effort basis during the build. A timeout or unavailable remote image does not fail the build, but it can still fail for readers. If dimensions are unknown, the image starts in a 16:9 placeholder and adopts its natural proportions once loaded. Supply accurate `width` and `height` through the [Image component](Writing-Posts#use-the-image-component-in-mdx-or-astro) when the initial reserved space must be exact. Missing imported local assets can still fail the build.
+
 If many links break only after deployment under `/test-nayuta/`, read the [domain-root deployment guidance](Deployment).
+
+## Why does an image not open the lightbox?
+
+The viewer is new in 0.2.0 and requires browser JavaScript. Try the bundled `/demo/images` page first, then check the image:
+
+- Images wrapped in a link keep their existing destination and are excluded from the viewer.
+- Post-list covers navigate to the article; the article's detail cover can open in the viewer.
+- `lightbox={false}` on the shared `Image` component or `data-lightbox="off"` on handwritten markup disables the viewer for that image.
+- `data-image-native` opts handwritten images out of both loading and lightbox enhancements.
+- Automatic enhancement of handwritten images applies inside the reading region. Use the shared `Image` component explicitly in custom Astro components.
+
+If the viewer works locally but not after deployment, rebuild and publish the complete `dist/`, including `_astro/` assets. Check that browser or content-blocking rules are not preventing those scripts from loading. If **Original** opens a broken URL, check your `originalSrc` file or the source image URL.
+
+## Why is the copyright card missing or showing the wrong license?
+
+The card appears only on article detail pages, after the body and before tags. It is not a sidebar widget, standalone-page feature, or site-footer setting.
+
+Each post's `copyright.enabled` overrides the site's `copyright.enabled`; if both are absent, the card is hidden. The license follows the same per-field inheritance rule. A post can therefore show a card even when the site's default is `enabled: false`. A license alone does not enable the card.
+
+The 0.2.0 template enables cards with `CC BY-NC-SA 4.0`. An older site that keeps its original `src/config.ts` will not acquire that default automatically. See [Configuration](Configuration#post-copyright-defaults) and [the frontmatter examples](Writing-Posts#set-a-posts-copyright-and-license).
+
+## Why does the build say a post enables the copyright card without a license?
+
+The effective `enabled` value is `true`, but neither the site nor that post supplies a license. Set `copyright.license` to one of the [six supported CC 4.0 values](Configuration#post-copyright-defaults), or disable the card for that post. Use the exact spelling, including `4.0`; arbitrary license text, custom license URLs, and `MIT` are not supported card values.
+
+The card always takes its author from `author` in `src/config.ts`. Its permalink combines the article path with `site_url`, so a local preview can correctly show the production domain. Change the site configuration if either value is wrong.
 
 ## Why does `site_url` fail validation?
 
@@ -71,6 +101,18 @@ bun run check
 bun run test
 bun run build
 ```
+
+### Upgrading from 0.1.0 to 0.2.0
+
+Start with the [release notes](https://github.com/yuanzui-cf/nayuta/releases/tag/v0.2.0) and [complete 0.1.0…0.2.0 comparison](https://github.com/yuanzui-cf/nayuta/compare/v0.1.0...v0.2.0). Apply the theme changes together on your update branch; copying only `Image.astro` or `CopyrightCard.astro` is not enough.
+
+1. **Preserve your site.** Commit your work and keep your profile, `site_url`, authored content, images, and local sidebar components. Compare changes against the tagged release instead of replacing your customized site with the demo.
+2. **Update dependencies and the image pipeline.** Bring across the matching `package.json` and `bun.lock` changes, including PhotoSwipe. Merge the Markdown image integration in `astro.config.ts`, the image utilities, shared component, layout controllers, post rendering, list rendering, and related styles. Retain any unrelated custom integrations. Run `bun install` and review/commit the resulting lockfile.
+3. **Choose copyright defaults.** Apply the new config types, post schema, and card rendering. Add `copyright` settings to your own `src/config.ts` if wanted. Keeping your old configuration without those fields leaves cards off unless individual posts enable them. Existing Markdown images need no syntax changes; existing post frontmatter remains valid.
+4. **Review custom images and fonts.** Use the shared `Image` component for custom MDX/Astro images and explicit options. Preserve `data-image-native` on content whose image behavior is controlled elsewhere. The interface font fallback needs no configuration change.
+5. **Check and publish.** Run the commands above, then `bun run preview`. Verify a post's card, body images, detail cover, archive cover navigation, and the viewer at desktop and phone widths. Confirm **Original** URLs, RSS, the sitemap, and final-domain permalinks before deploying.
+
+The new `/demo/images` page is optional demo content. If you copy it for reference, include its referenced assets; remove it and its navigation links together if you do not want it on your site.
 
 ## How do I ask for help?
 
