@@ -29,25 +29,27 @@ export default config;
 
 ## Profile and metadata
 
-| Field          | Purpose                                                                         |
-| -------------- | ------------------------------------------------------------------------------- |
-| `title`        | Site name and browser title                                                     |
-| `author`       | Name shown in the profile and post copyright cards                              |
-| `avatar`       | Profile image and site icon                                                     |
-| `description`  | Profile description and default page description                                |
-| `site_url`     | Final website URL, including `https://`; also used by copyright-card permalinks |
-| `since`        | Start date used by the website-status widget                                    |
-| `postsPerPage` | Positive integer for post and tag archives; defaults to 10                      |
-| `copyright`    | Default post-card visibility and Creative Commons 4.0 license                   |
-| `links`        | Profile navigation and social links                                             |
+| Field          | Purpose                                                                              |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `title`        | Site name and browser title                                                          |
+| `author`       | Name shown in the profile and post copyright cards                                   |
+| `avatar`       | Profile image and site icon                                                          |
+| `description`  | Profile description and default page description                                     |
+| `site_url`     | Final website URL, including `https://`; also used by copyright-card permalinks      |
+| `since`        | Start date used by the website-status widget                                         |
+| `postsPerPage` | Positive integer for post archives, tag archives, and search results; defaults to 10 |
+| `copyright`    | Default post-card visibility and Creative Commons 4.0 license                        |
+| `links`        | Profile navigation and social links                                                  |
 
 The homepage heading is set separately in `src/content/index.mdx`.
 
+Article search is included without an API key or a separate service. `postsPerPage` sets its result-page size as well as archive sizes. To omit an individual article from the index, use the post's `exclude_in_search` frontmatter field. See [Search](Search).
+
 ## Post copyright defaults
 
-New in **0.2.0**. A copyright card appears after the article body and before its tags. It shows the article title, `author` from `src/config.ts`, the article URL built from `site_url`, and a link to the selected license. It applies to blog posts only; standalone pages and the site footer are separate.
+A copyright card appears after the article body and before its tags. It shows the article title, `author` from `src/config.ts`, the article URL built from `site_url`, and a link to the selected license. It applies to blog posts only; standalone pages and the site footer are separate.
 
-The 0.2.0 template and the walkthrough configuration above enable cards with this setting inside the `config` object:
+The 0.3.0 template and the walkthrough configuration above enable cards with this setting inside the `config` object:
 
 ```typescript
 copyright: {
@@ -80,7 +82,7 @@ copyright: {
 
 Each post can override `enabled` and `license` independently. This is a default, not a master switch: a post with `copyright.enabled: true` can still show its card. See [per-post examples](Writing-Posts#set-a-posts-copyright-and-license).
 
-If neither the site nor the post specifies `enabled`, the card is hidden. Merely selecting a license does not enable it. This matters when upgrading an older site while keeping its existing `src/config.ts`: add the settings explicitly if you want cards. An enabled post must obtain a supported license from either the site or its own frontmatter; otherwise its build fails.
+If neither the site nor the post specifies `enabled`, the card is hidden. Merely selecting a license does not enable it. An enabled post must obtain a supported license from either the site or its own frontmatter; otherwise its build fails.
 
 The theme's MIT code license and your posts' selected content license are separate.
 

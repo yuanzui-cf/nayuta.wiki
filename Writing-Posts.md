@@ -61,21 +61,22 @@ The section between the two `---` lines is **frontmatter**, which describes the 
 
 ## 3. Understand the fields
 
-| Field         | Required? | Meaning                                                                 |
-| ------------- | --------- | ----------------------------------------------------------------------- |
-| `title`       | Yes       | Article title                                                           |
-| `publishDate` | Yes       | Date string, such as `'2026-09-21'`                                     |
-| `description` | No        | Summary and page description                                            |
-| `cover`       | No        | Relative image path, public URL, or HTTP(S) URL                         |
-| `tags`        | No        | An array of nonempty strings                                            |
-| `draft`       | No        | Defaults to `false`; set to `true` while writing                        |
-| `copyright`   | No        | Override the site's card visibility and/or Creative Commons 4.0 license |
+| Field               | Required? | Meaning                                                                  |
+| ------------------- | --------- | ------------------------------------------------------------------------ |
+| `title`             | Yes       | Article title                                                            |
+| `publishDate`       | Yes       | Date string, such as `'2026-09-21'`                                      |
+| `description`       | No        | Summary and page description                                             |
+| `cover`             | No        | Relative image path, public URL, or HTTP(S) URL                          |
+| `tags`              | No        | An array of nonempty strings                                             |
+| `draft`             | No        | Defaults to `false`; set to `true` while writing                         |
+| `exclude_in_search` | No        | Defaults to `false`; set to `true` to omit this post from article search |
+| `copyright`         | No        | Override the site's card visibility and/or Creative Commons 4.0 license  |
 
 Use spaces for YAML indentation and quote dates. Reading time is calculated automatically. Posts sort newest first; a future `publishDate` does not schedule publication.
 
 ### Set a post's copyright and license
 
-In 0.2.0, the [site configuration](Configuration#post-copyright-defaults) supplies the default visibility and license. The walkthrough post inherits both without adding any frontmatter. Its card appears after the body, before the tags, and uses the site author and canonical site URL.
+The [site configuration](Configuration#post-copyright-defaults) supplies the default visibility and license. The walkthrough post inherits both without adding any frontmatter. Its card appears after the body, before the tags, and uses the site author and canonical site URL.
 
 To hide the card for one post, add this inside its existing frontmatter, between the `---` lines:
 
@@ -142,7 +143,7 @@ You can also place `_left.astro` or `_right.astro` beside the article's `index.m
 
 ### Image loading and the lightbox
 
-New in **0.2.0**. Ordinary Markdown images automatically use lazy loading and a theme-colored placeholder. After decoding, the image fades in. Known dimensions reserve the image's proportions; unknown dimensions initially reserve a 16:9 area and adjust to the natural ratio after loading. Failed images retain their space and show a red crossed-circle symbol.
+Ordinary Markdown images automatically use lazy loading and a theme-colored placeholder. After decoding, the image fades in. Known dimensions reserve the image's proportions; unknown dimensions initially reserve a 16:9 area and adjust to the natural ratio after loading. Failed images retain their space and show a red crossed-circle symbol.
 
 Open the walkthrough article and select its cover or a body image:
 
@@ -207,7 +208,7 @@ Handwritten `<img>` and `<picture>` in article or page prose also receive runtim
 />
 ```
 
-Remote dimension detection is best effort: an unavailable remote image does not fail the build. A missing imported local file can still fail it. See [image troubleshooting](FAQ#why-are-images-broken) and the [0.2.0 component reference](https://github.com/yuanzui-cf/nayuta/blob/v0.2.0/docs/develop/components.md#images-and-lightbox).
+Remote dimension detection is best effort: an unavailable remote image does not fail the build. A missing imported local file can still fail it. See [image troubleshooting](FAQ#why-are-images-broken) and the [0.3.0 component reference](https://github.com/yuanzui-cf/nayuta/blob/v0.3.0/docs/develop/components.md#images-and-lightbox).
 
 ### Are single-file posts supported?
 
@@ -223,9 +224,21 @@ Change the field to:
 draft: true
 ```
 
-Development mode (`bun run dev`) displays drafts with a draft badge. Production builds exclude them from article routes, archives, tags, sidebar lists, RSS, and post counts. `bun run preview` shows the production build, so drafts are absent there too.
+Development mode (`bun run dev`) displays drafts with a draft badge and includes them in search unless they opt out. Production builds exclude them from article routes, archives, tags, sidebar lists, RSS, post counts, and the search index. `bun run preview` shows the production build, so drafts are absent there too.
 
 Set `draft: false` when ready, then rebuild and deploy. A draft stored in a public source repository is still readable through GitHub even though it is excluded from the generated website.
+
+### Control search visibility
+
+Published posts are searchable by default. To keep a post published while excluding it from Nayuta's search, add this inside its frontmatter:
+
+```yaml
+exclude_in_search: true
+```
+
+This removes the article from the Pagefind index in both development and production. Its URL, archive entries, tags, RSS entry, and post counts remain available. This setting does not make an article private or control external search engines. Remove it or set it to `false` to include the post again.
+
+Search covers titles and rendered article bodies. Results show matching excerpts from the body rather than the frontmatter `description`. After editing, reload the development search page, or rebuild and redeploy for production. See [Search](Search) for the complete workflow.
 
 ## 6. Tags and article navigation
 

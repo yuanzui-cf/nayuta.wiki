@@ -1,4 +1,4 @@
-[← Writing Posts](Writing-Posts) · [Home](Home) · [Deployment →](Deployment)
+[← Writing Posts](Writing-Posts) · [Home](Home) · [Search →](Search)
 
 Standalone pages are separate from blog posts and do not automatically appear in the post archive.
 
@@ -58,7 +58,7 @@ Save and visit `/about`. Add `{ text: 'About', url: '/about' }` to the `links` a
 
 Page paths preserve filename case. Use lowercase names and hyphens for predictable URLs. `about.md` and `about/index.mdx` resolve to the same URL, so choose one. A page can override its URL with `slug: notes/reading-list` without a leading slash; this does not change relative assets or sidebar lookup.
 
-Directories named `assets/` and underscore-prefixed files or directories are excluded from route discovery. Generated system routes, such as the `/posts` archive, take precedence over matching authored page URLs.
+Directories named `assets/` and underscore-prefixed files or directories are excluded from route discovery. Generated system routes, such as the `/posts` archive and `/search`, take precedence over matching authored page URLs.
 
 ## 3. Make a friends page
 
@@ -95,7 +95,23 @@ Each friend needs a `name` and `href`. Match `category` to a category `id`. Use 
 
 ## 4. Customize the sidebars
 
-`src/content/_left.astro` contains the default left widgets. Create `src/content/_right.astro` to add optional right content:
+`src/content/_left.astro` contains the default left widgets: Search, Recent Posts, Tag Cloud, and Website Status, in that order. The search field submits to `/search` when the reader presses Enter. It also appears in the left drawer on smaller screens.
+
+To include search in a custom sidebar, import and render `SearchWidget` inside that component:
+
+```astro
+---
+import SearchWidget from '@widgets/sidebar/SearchWidget.astro';
+import RecentPosts from '@widgets/sidebar/RecentPosts.astro';
+---
+
+<SearchWidget />
+<RecentPosts />
+```
+
+A local `_left.astro` replaces the default left widgets, so include `<SearchWidget />` there if that page should retain its search field. The `/search` page itself uses the root sidebar defaults. See [Search](Search) for indexing and result behavior.
+
+Create `src/content/_right.astro` to add optional right content:
 
 ```astro
 ---
@@ -152,7 +168,7 @@ This becomes `/projects`. Supply body content only; the theme provides the docum
 
 ### Images on pages and in sidebars
 
-In 0.2.0, Markdown images on the homepage and standalone pages get the same loading feedback and lightbox as article images. For MDX or Astro, use the shared `Image` component when you need explicit options. To add a project image to the Astro example above, replace its contents with:
+Markdown images on the homepage and standalone pages get the same loading feedback and lightbox as article images. For MDX or Astro, use the shared `Image` component when you need explicit options. To add a project image to the Astro example above, replace its contents with:
 
 ```astro
 ---
@@ -182,4 +198,4 @@ Inside custom sidebar components, use the shared `Image` component explicitly fo
 
 Copyright cards are specific to blog posts. Adding `copyright` to a standalone page or homepage does not create a card there, and these settings do not change the site footer.
 
-Continue with [Deployment →](Deployment).
+Continue with [Search →](Search).

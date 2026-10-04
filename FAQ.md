@@ -36,7 +36,7 @@ For example, `pages/about.md` and `pages/about/index.mdx` both produce `/about`.
 
 Check capitalization, extensions, and whether the file was committed. Do not include `/public` in URLs. Content assets are not automatically copied to matching public URLs; use `public/` for stable downloads.
 
-In 0.2.0, a red crossed-circle symbol means the browser could not load or decode the image. Open its URL directly and check the response. The placeholder retains space so the surrounding content stays usable. The bundled `/demo/images` page includes an intentionally invalid image to demonstrate this state.
+A red crossed-circle symbol means the browser could not load or decode the image. Open its URL directly and check the response. The placeholder retains space so the surrounding content stays usable. The bundled `/demo/images` page includes an intentionally invalid image to demonstrate this state.
 
 Remote dimensions are detected on a best-effort basis during the build. A timeout or unavailable remote image does not fail the build, but it can still fail for readers. If dimensions are unknown, the image starts in a 16:9 placeholder and adopts its natural proportions once loaded. Supply accurate `width` and `height` through the [Image component](Writing-Posts#use-the-image-component-in-mdx-or-astro) when the initial reserved space must be exact. Missing imported local assets can still fail the build.
 
@@ -44,7 +44,7 @@ If many links break only after deployment under `/test-nayuta/`, read the [domai
 
 ## Why does an image not open the lightbox?
 
-The viewer is new in 0.2.0 and requires browser JavaScript. Try the bundled `/demo/images` page first, then check the image:
+The viewer requires browser JavaScript. Try the bundled `/demo/images` page first, then check the image:
 
 - Images wrapped in a link keep their existing destination and are excluded from the viewer.
 - Post-list covers navigate to the article; the article's detail cover can open in the viewer.
@@ -60,7 +60,7 @@ The card appears only on article detail pages, after the body and before tags. I
 
 Each post's `copyright.enabled` overrides the site's `copyright.enabled`; if both are absent, the card is hidden. The license follows the same per-field inheritance rule. A post can therefore show a card even when the site's default is `enabled: false`. A license alone does not enable the card.
 
-The 0.2.0 template enables cards with `CC BY-NC-SA 4.0`. An older site that keeps its original `src/config.ts` will not acquire that default automatically. See [Configuration](Configuration#post-copyright-defaults) and [the frontmatter examples](Writing-Posts#set-a-posts-copyright-and-license).
+The 0.3.0 template enables cards with `CC BY-NC-SA 4.0`. Check the settings in your own `src/config.ts` and the post frontmatter. See [Configuration](Configuration#post-copyright-defaults) and [the frontmatter examples](Writing-Posts#set-a-posts-copyright-and-license).
 
 ## Why does the build say a post enables the copyright card without a license?
 
@@ -76,43 +76,39 @@ Use a complete HTTP(S) address such as `https://example.com`, not `example.com` 
 
 Ordinary pages need a `_right.astro` component and must not have `withRightSidebar: false`. Sidebars are selected beside the content file, then from `src/content/`; intermediate parent directories are not searched. Local components replace root defaults.
 
-Articles always keep their outline, even when optional right widgets are hidden. On smaller screens, sidebars move into drawers. Legacy `rightWidgets` metadata must be replaced with a `_right.astro` component.
+Articles always keep their outline, even when optional right widgets are hidden. On smaller screens, sidebars move into drawers.
 
 ## Why are tags or pagination different from what I expected?
 
-Tags are nonempty, case-sensitive strings. On a case-insensitive filesystem, names that differ only by case can collide in static output; use consistent capitalization. `Astro` and `astro` are separate tags. Production drafts do not contribute tag archives. `postsPerPage` must be a positive integer. A list with one page has no pagination controls, and out-of-range page URLs are not generated.
+Tags are nonempty, case-sensitive strings. On a case-insensitive filesystem, names that differ only by case can collide in static output; use consistent capitalization. `Astro` and `astro` are separate tags. Production drafts do not contribute tag archives. `postsPerPage` must be a positive integer and controls post archives, tag archives, and search results. A list with one page has no pagination controls. Out-of-range archive URLs are not generated; invalid or out-of-range search pages open `/404.html`.
 
 ## Are search, visit counts, and light mode included?
 
-`SearchWidget.astro` provides an input, but no complete search index or query implementation. The optional post `views` field is manually authored metadata, not automatic analytics. The five bundled palettes are dark and are selected in site configuration.
+Yes, Nayuta 0.3.0 includes Pagefind full-text article search. Enter keywords in the sidebar and press Enter to open the paginated `/search` results. See [Search](Search) for the full guide.
+
+The optional post `views` field is manually authored metadata, not automatic analytics. The five bundled palettes are dark and are selected in site configuration.
 
 Reading time is automatic. RSS is available at `/rss.xml`, and the sitemap entry point is `/sitemap-index.xml`.
 
-## How do I update a site created from the template?
+## Why is search empty or unavailable?
 
-A template-created repository has its own history. It does not automatically receive theme updates, and an ordinary merge from the theme repository may fail because the histories are unrelated.
+- Enter keywords and press Enter; the field submits a search rather than displaying suggestions while typing. An empty query or a query with no matches shows a link to the post archive.
+- Confirm the article is under `src/content/posts/`, is not marked `exclude_in_search: true`, and is not a draft in the production build. Standalone pages and friend cards are not included.
+- Search for text in the article title or body. Frontmatter descriptions, copyright-card text, and sidebar text are not the searchable body.
+- During `bun run dev`, allow the initial index to finish and reload the search page after article edits. Check the terminal if indexing fails.
+- During `bun run preview`, rebuild after content changes. On the host, publish the complete `dist/`, including `pagefind/` and `_astro/`, and check that `/pagefind/pagefind.js` is accessible when searchable posts exist.
+- If the build cannot load Pagefind, install development dependencies with `bun install --frozen-lockfile`; Pagefind is a build dependency.
+- Enable browser JavaScript and check that content-blocking rules do not block the search scripts. Without JavaScript, use the page's **Browse all posts.** link.
 
-Commit and back up your work first. Compare newer theme changes in a separate branch or checkout, then apply the changes you need while preserving `src/config.ts`, your authored content, and public assets. Install updated dependencies and run the checks below before publishing. For contributing changes back to Nayuta, use the [fork-based contribution workflow](https://github.com/yuanzui-cf/nayuta/blob/main/CONTRIBUTING.md).
+For a site published under a subdirectory, also check the [domain-root deployment guidance](Deployment#3-github-pages-at-a-domain-root). Search uses root-relative `/search` and `/pagefind/` URLs.
 
-```sh
-bun install
-bun run format:check
-bun run check
-bun run test
-bun run build
-```
+## Why is the search field missing on one page?
 
-### Upgrading from 0.1.0 to 0.2.0
+The default left sidebar includes `SearchWidget`, but a local `_left.astro` replaces those widgets. Import and render the widget in the local component as shown in [Pages and Sidebars](Pages-and-Sidebars#4-customize-the-sidebars). `withLeftSidebar: false` hides the entire left region, including its search field. On smaller screens, look in the left navigation drawer.
 
-Start with the [release notes](https://github.com/yuanzui-cf/nayuta/releases/tag/v0.2.0) and [complete 0.1.0…0.2.0 comparison](https://github.com/yuanzui-cf/nayuta/compare/v0.1.0...v0.2.0). Apply the theme changes together on your update branch; copying only `Image.astro` or `CopyrightCard.astro` is not enough.
+## Why does a search link open the 404 page?
 
-1. **Preserve your site.** Commit your work and keep your profile, `site_url`, authored content, images, and local sidebar components. Compare changes against the tagged release instead of replacing your customized site with the demo.
-2. **Update dependencies and the image pipeline.** Bring across the matching `package.json` and `bun.lock` changes, including PhotoSwipe. Merge the Markdown image integration in `astro.config.ts`, the image utilities, shared component, layout controllers, post rendering, list rendering, and related styles. Retain any unrelated custom integrations. Run `bun install` and review/commit the resulting lockfile.
-3. **Choose copyright defaults.** Apply the new config types, post schema, and card rendering. Add `copyright` settings to your own `src/config.ts` if wanted. Keeping your old configuration without those fields leaves cards off unless individual posts enable them. Existing Markdown images need no syntax changes; existing post frontmatter remains valid.
-4. **Review custom images and fonts.** Use the shared `Image` component for custom MDX/Astro images and explicit options. Preserve `data-image-native` on content whose image behavior is controlled elsewhere. The interface font fallback needs no configuration change.
-5. **Check and publish.** Run the commands above, then `bun run preview`. Verify a post's card, body images, detail cover, archive cover navigation, and the viewer at desktop and phone widths. Confirm **Original** URLs, RSS, the sitemap, and final-domain permalinks before deploying.
-
-The new `/demo/images` page is optional demo content. If you copy it for reference, include its referenced assets; remove it and its navigation links together if you do not want it on your site.
+`page` must be a positive integer within the available results. Missing or empty values select page 1. A link such as `/search?q=typography&page=2` is valid only when that query has at least two pages of results. Content changes can reduce the result count; remove `page` from the URL or submit the query again to return to the first page.
 
 ## How do I ask for help?
 

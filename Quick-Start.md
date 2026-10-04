@@ -2,7 +2,7 @@
 
 This walkthrough creates your own repository from the template, opens it in a new Zed window, and previews it in Chrome. The demonstration uses the name `test-nayuta` and Private visibility; neither is required. Replace `YOUR_USERNAME` and `test-nayuta` with your own account and repository name throughout.
 
-This guide targets [Nayuta 0.2.0](https://github.com/yuanzui-cf/nayuta/releases/tag/v0.2.0). **Use this template** copies the current default branch, so future template copies may be newer. For the exact release source, use the [`v0.2.0` tag](https://github.com/yuanzui-cf/nayuta/tree/v0.2.0). If you already have a site, follow the [0.1.0 → 0.2.0 upgrade notes](FAQ#upgrading-from-010-to-020).
+This guide targets [Nayuta 0.3.0](https://github.com/yuanzui-cf/nayuta/releases/tag/v0.3.0). **Use this template** copies the current default branch, so future template copies may be newer. For the exact release source, use the [`v0.3.0` tag](https://github.com/yuanzui-cf/nayuta/tree/v0.3.0).
 
 ## 1. Install the tools
 
@@ -79,6 +79,8 @@ Open [http://localhost:4321](http://localhost:4321) in Chrome, or use the addres
 
 Try editing `src/content/index.mdx` and saving it. The development server updates the page automatically.
 
+Try the **Search articles...** field in the left sidebar. Enter a word from a bundled article, such as `typography`, and press Enter. On a phone-sized screen, open the left navigation drawer to find the field. Development search is available without a prior production build; after editing an article, reload the search page to use the updated index. See [Search](Search) for details.
+
 ## Where things live
 
 | Path                      | What you edit                                                          |
@@ -90,19 +92,19 @@ Try editing `src/content/index.mdx` and saving it. The development server update
 | `src/content/_left.astro` | Default left sidebar widgets                                           |
 | `public/`                 | Images and downloads with stable public URLs                           |
 
-Visit `/posts`, `/friend`, `/demo`, and `/posts/typography-test` to explore the bundled examples. Open `/demo/images` to try the 0.2.0 image viewer, captions, fixed crops, and loading/error states.
+Visit `/posts`, `/friend`, `/demo`, and `/posts/typography-test` to explore the bundled examples. Open `/demo/images` to try the image viewer, captions, fixed crops, and loading/error states. Open `/search?q=typography` to try article search.
 
 ## Useful commands
 
-| Command                | Purpose                                    |
-| ---------------------- | ------------------------------------------ |
-| `bun run dev`          | Live development preview, including drafts |
-| `bun run check`        | Astro and TypeScript checks                |
-| `bun run build`        | Generate the production site in `dist/`    |
-| `bun run preview`      | Preview the most recent production build   |
-| `bun run format:check` | Check formatting without changing files    |
-| `bun run format`       | Format the repository; this changes files  |
-| `bun run test`         | Run the theme's tests                      |
+| Command                | Purpose                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| `bun run dev`          | Live development preview and search index, including drafts |
+| `bun run check`        | Astro and TypeScript checks                                 |
+| `bun run build`        | Generate the production site and search index in `dist/`    |
+| `bun run preview`      | Preview the most recent production build, including search  |
+| `bun run format:check` | Check formatting without changing files                     |
+| `bun run format`       | Format the repository; this changes files                   |
+| `bun run test`         | Run the theme's tests                                       |
 
 If you have multiple JavaScript runtimes installed, `bun run --bun dev` explicitly selects Bun.
 

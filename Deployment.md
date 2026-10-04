@@ -1,4 +1,4 @@
-[← Pages and Sidebars](Pages-and-Sidebars) · [Home](Home) · [FAQ →](FAQ)
+[← Search](Search) · [Home](Home) · [FAQ →](FAQ)
 
 Nayuta builds a static website. Publish the contents of `dist/`; the development server does not need to run on your host. GitHub Pages, Vercel, and Cloudflare Pages can all host this output. No server-rendering adapter is needed for these static deployments.
 
@@ -20,11 +20,13 @@ bun run build
 bun run preview
 ```
 
-Open the preview address printed in your terminal. Check the homepage, article, About page, friend links, and images. In 0.2.0, also inspect the article's copyright card and open a body image in the lightbox. Check its caption, previous/next controls, zoom, **Original**, and closing with `Escape`. After changing files, build again before using preview: it serves the last generated `dist/`.
+Open the preview address printed in your terminal. Check the homepage, article, About page, friend links, and images. Inspect the article's copyright card and open a body image in the lightbox. Check its caption, previous/next controls, zoom, **Original**, and closing with `Escape`. Submit a search for a word from a published article, open a result, and check pagination if there are enough matches. After changing files, build again before using preview: it serves the last generated `dist/`.
 
 ![The walkthrough article in the Nayuta 0.2.0 production preview](https://raw.githubusercontent.com/wiki/yuanzui-cf/nayuta/images/23-article-preview-v020.png)
 
-Production builds omit drafts. Check `/rss.xml` and `/sitemap-index.xml` to confirm that generated links use your final domain.
+Production builds omit drafts, including from search. Posts marked `exclude_in_search: true` remain published but do not appear in the index. Check `/rss.xml` and `/sitemap-index.xml` to confirm that generated links use your final domain.
+
+`bun run build` automatically generates the Pagefind index in `dist/pagefind/`; no separate indexing command is needed. Publish the entire `dist/`, including `pagefind/` and `_astro/`, so search results and their scripts can load. Install all build dependencies with `bun install --frozen-lockfile`; do not omit development dependencies with `--production`, because Pagefind is declared there. Search runs in the reader's browser against these static files and needs no hosted search service.
 
 Copyright-card permalinks also use `site_url`, including in local and branch previews. Keep it set to the stable production domain. An enabled card without a license fails the build; configure a [site default or post override](Configuration#post-copyright-defaults) before deploying.
 
@@ -51,7 +53,7 @@ Choose Public or Private for your source repository according to your needs and 
 
 For the most straightforward GitHub Pages setup, use a repository named **YOUR_USERNAME.github.io**, published at `https://YOUR_USERNAME.github.io/`, or configure a custom domain.
 
-> The theme currently uses root-relative navigation and asset links such as `/posts` and `/assets/...`. A project URL like `https://YOUR_USERNAME.github.io/test-nayuta/` needs additional adaptation. Changing only `site_url`, or assuming Astro's `base` setting rewrites every theme link, is not enough.
+> The theme currently uses root-relative navigation and asset links such as `/posts`, `/search`, `/pagefind/`, and `/assets/...`. A project URL like `https://YOUR_USERNAME.github.io/test-nayuta/` needs additional adaptation. Changing only `site_url`, or assuming Astro's `base` setting rewrites every theme link, is not enough.
 
 GitHub Pages availability for private repositories depends on your account plan. See [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages). Public repositories are supported on GitHub Free; publishing from a private repository requires a supported paid plan. Choose the repository visibility and host that suit your project.
 
@@ -139,7 +141,7 @@ Vercel can deploy Nayuta directly from your GitHub repository. A public or priva
    | Build command    | `bun run --bun build`           |
    | Output directory | `dist`                          |
 
-   Keep `bun.lock` committed so Vercel recognizes Bun. Check the build log for the Bun version used; the 0.2.0 local walkthrough was checked with Bun 1.4.2. See [Vercel's package manager documentation](https://vercel.com/docs/package-managers) if your build environment needs a version adjustment.
+   Keep `bun.lock` committed so Vercel recognizes Bun. Check the build log for the Bun version used and keep it compatible with your local Bun 1.x installation. See [Vercel's package manager documentation](https://vercel.com/docs/package-managers) if your build environment needs a version adjustment.
 
 4. Deploy and wait for the build to finish. Vercel gives the project a `vercel.app` address. Open it and check an article directly, including its images.
 5. Set `site_url` in `src/config.ts` to the project's stable production address, such as `https://YOUR_PROJECT.vercel.app`, or your custom domain. Commit and push this change to rebuild canonical URLs, RSS, and the sitemap with the final address.
@@ -158,12 +160,12 @@ Cloudflare **Pages** can build Nayuta from GitHub and serve its static output at
 2. Choose the production branch, usually `main`, and select the **Astro** framework preset. Keep the root directory at the repository root.
 3. Use these build settings. The combined command explicitly installs from the committed lockfile before building:
 
-   | Setting                | Value                                                                      |
-   | ---------------------- | -------------------------------------------------------------------------- |
-   | Build command          | `bun install --frozen-lockfile && bun run --bun build`                     |
-   | Build output directory | `dist`                                                                     |
-   | Environment variable   | `BUN_VERSION` = `1.4.2` (the version used for the local 0.2.0 walkthrough) |
-   | Environment variable   | `SKIP_DEPENDENCY_INSTALL` = `1`                                            |
+   | Setting                | Value                                                               |
+   | ---------------------- | ------------------------------------------------------------------- |
+   | Build command          | `bun install --frozen-lockfile && bun run --bun build`              |
+   | Build output directory | `dist`                                                              |
+   | Environment variable   | `BUN_VERSION` = `1.4.2` (example; match your local Bun 1.x version) |
+   | Environment variable   | `SKIP_DEPENDENCY_INSTALL` = `1`                                     |
 
    `SKIP_DEPENDENCY_INSTALL` disables Cloudflare's automatic install step because the build command already handles it. Set the same variables for preview deployments if you enable them. When you upgrade Bun locally, update the build version as well.
 
@@ -180,7 +182,7 @@ See [Cloudflare's Astro guide](https://developers.cloudflare.com/pages/framework
 
 Other static hosts, including Netlify, can serve Nayuta too. Use the repository root, a compatible Bun runtime, `bun install --frozen-lockfile` to install, `bun run --bun build` to build, and `dist` as the output directory. Follow the provider's instructions for selecting the runtime and connecting your repository.
 
-For manual hosting, build locally and upload the **contents** of `dist/` to the web root. Serve directory indexes so article URLs work when opened directly; a single-page-app rewrite to the homepage is unnecessary.
+For manual hosting, build locally and upload the **contents** of `dist/` to the web root, including the complete `pagefind/` directory. Serve directory indexes so article URLs work when opened directly; a single-page-app rewrite to the homepage is unnecessary.
 
 For a custom domain, configure DNS and HTTPS using the host's instructions, then set `site_url` to that HTTPS address and rebuild. See [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site) when using GitHub Pages.
 
@@ -191,6 +193,7 @@ For a custom domain, configure DNS and HTTPS using the host's instructions, then
 - Confirm draft states, image paths, and links.
 - Choose the default post license deliberately; check individual overrides and the card's author and permalink.
 - Open the image viewer and verify captions, navigation, closing, and original-image URLs.
+- Search for a published article, check result links and pagination, and confirm drafts and opted-out posts are absent from results.
 - Preview at desktop and phone widths.
 - Check RSS and sitemap URLs.
 - Confirm the most recent deployment succeeded.
